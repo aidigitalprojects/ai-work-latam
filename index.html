@@ -203,9 +203,10 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
     const detected = [];
 
     const first = (lines[0] || '').replace(/^[#>*\-\s]+/, '').trim();
-    if (first.length > 2 && first.length <= 150 &&
-        !/^(about|overview|description|responsibilities|requirements|job description|requisitos principales)$/i.test(first)) {
-      if (setField('title', first, 180)) detected.push('título');
+    const titleOnly = first.split(/\s*[|｜]\s*/)[0].trim();
+    if (titleOnly.length > 2 && titleOnly.length <= 150 &&
+        !/^(about|overview|description|responsibilities|requirements|job description|requisitos principales)$/i.test(titleOnly)) {
+      if (setField('title', titleOnly, 180)) detected.push('título');
     }
 
     let m = raw.match(/(?:company|empresa|empleador|organización contratante|organizacion contratante)\s*[:\-]\s*([^\n|]{2,100})/i);
@@ -216,11 +217,11 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
     ) || '';
     if (company && setField('company', company, 100)) detected.push('empresa');
 
-    m = flat.match(/(?:location|ubicación|ubicacion|países elegibles|paises elegibles|lugar de trabajo|basado en|residencia)\s*[:\-]\s*([^.;|]{2,100})/i);
+    m = flat.match(/(?:location|ubicación|ubicacion|países elegibles|paises elegibles|lugar de trabajo|basado en|residencia|modalidad)\s*[:\-]\s*([^.;|]{2,100})/i);
     if (m) {
       if (setField('location', m[1], 160)) detected.push('ubicación');
-    } else if (/global\s*,?\s*fully remote|worldwide\s*,?\s*remote|global\s+remote/i.test(flat)) {
-      if (setField('location', 'Global · Remoto', 160)) detected.push('ubicación');
+    } else if (/100\s*%\s*remot[oa]|totalmente\s+remot[oa]|completamente\s+remot[oa]|trabajo\s+remoto|remoto\s+desde\s+cualquier\s+parte|global\s*,?\s*fully remote|worldwide\s*,?\s*remote|global\s+remote/i.test(flat)) {
+      if (setField('location', 'Remoto · Global', 160)) detected.push('ubicación');
     } else {
       m = flat.match(/\b(LATAM|Latin America|Colombia|Mexico|Argentina|Peru|Chile|Brazil|remote worldwide)\b/i);
       if (m && setField('location', /remote|remoto/i.test(flat) ? 'Remoto · ' + m[1] : m[1], 160)) detected.push('ubicación');
@@ -241,17 +242,19 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
 
     if (/\b(contractor|independent contractor|freelance|contratista|prestación de servicios|prestacion de servicios|por proyecto|trabajo independiente)\b/i.test(flat)) {
       const hours = flat.match(/(?:~|approximately|about|aproximadamente)?\s*(\d{1,2})\s*(?:hours?|horas?)\s*(?:per|a la|por)\s*(?:week|semana)/i);
-      if (setField('type', 'Contratista' + (hours ? ' · ' + hours[1] + ' horas/semana' : ' / freelance'), 120)) detected.push('modalidad');
+      if (setField('type', 'Contratista independiente' + (hours ? ' · ' + hours[1] + ' horas/semana' : ''), 120)) detected.push('modalidad');
+      if (!hours && /dedicación|dedicacion|horario|horas por semana/i.test(flat)) detected.push('dedicación no especificada');
     } else if (/\b(full[- ]time|part[- ]time|tiempo completo|jornada completa|medio tiempo|tiempo parcial)\b/i.test(flat)) {
       if (setField('type', /part[- ]time|medio tiempo|tiempo parcial/i.test(flat) ? 'Medio tiempo' : 'Tiempo completo', 120)) detected.push('modalidad');
     }
 
-    m = raw.match(/(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:-|–|to|a)\s*(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes|semana)|per\s+(?:hour|hr|month|year|week)|por\s+(?:hora|mes|semana|año|ano))?/i);
+    m = raw.match(/(?:USD|US\$|EUR|COP)?\s*\$?\s*\d[\d,.]*\s*(?:-|–|to|a)\s*(?:(?:USD|US\$|EUR|COP)\s*)?\$?\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes|semana)|per\s+(?:hour|hr|month|year|week)|por\s+(?:hora|mes|semana|año|ano))?/i);
+    if (!m) m = raw.match(/(?:USD|US\$|EUR|COP)\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes|semana)|per\s+(?:hour|hr|month|year|week)|por\s+(?:hora|mes|semana|año|ano))/i);
     if (!m) m = raw.match(/(?:salary|pay|compensation|rate|payment|salario|pago|tarifa|remuneración|remuneracion|compensación|compensacion)\s*[:\-]?\s*((?:USD|US\$|EUR|COP)?\s?\$?\s?\d[\d,.]*(?:\s?\/\s?(?:hour|hr|h|month|mo|year|mes|hora|semana)|\s+por\s+(?:hora|mes|semana|año|ano))?)/i);
     if (m && setField('salary', m[0].replace(/\s+/g, ' ').trim(), 100)) detected.push('salario/tarifa');
 
-    const tech = ['Python','React','JavaScript','Java','Node.js','Rust','GoLang','Go','TypeScript','SQL','HTML','CSS','AWS','Azure','Docker','Kubernetes','PHP','WordPress','C++','C#'];
-    const terms = ['frontend','front-end','backend','back-end','full-stack','full stack','APIs','databases','debugging','software development','code evaluation','architecture','data annotation','transcription','video recording','customer support','análisis de datos','analisis de datos','atención al cliente','atencion al cliente','gestión de proyectos','gestion de proyectos','comunicación','comunicacion','redacción','redaccion','investigación','investigacion','evaluación de modelos','evaluacion de modelos','control de calidad','resolución de problemas','resolucion de problemas','pensamiento crítico','pensamiento critico','Microsoft Excel','Google Sheets','Power BI','Figma','WordPress','SEO','marketing digital'];
+    const tech = ['Python','React','JavaScript','Java','Node.js','Next.js','Rust','GoLang','Go','TypeScript','SQL','HTML','CSS','AWS','Azure','Docker','Kubernetes','PHP','WordPress','C++','C#','React Native','Android','iOS','DevOps','QA','IoT'];
+    const terms = ['frontend','front-end','backend','back-end','full-stack','full stack','APIs','databases','debugging','software development','code evaluation','architecture','data annotation','transcription','video recording','customer support','análisis de datos','analisis de datos','atención al cliente','atencion al cliente','gestión de proyectos','gestion de proyectos','comunicación','comunicacion','redacción','redaccion','investigación','investigacion','evaluación de modelos','evaluacion de modelos','control de calidad','resolución de problemas','resolucion de problemas','pensamiento crítico','pensamiento critico','Microsoft Excel','Google Sheets','Power BI','Figma','WordPress','SEO','marketing digital','desarrollo de software','revisión de código','revision de codigo','diseño de sistemas','desarrollo full stack','aplicaciones móviles','aplicaciones moviles','automatización','automatizacion','seguridad informática','seguridad informatica','infraestructura','optimización de rendimiento','optimizacion de rendimiento','pensamiento crítico','pensamiento critico','comunicación escrita','comunicacion escrita'];
     const foundTech = tech.filter(t => new RegExp('(^|[^A-Za-z0-9+#])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z0-9+#]|$)', 'i').test(raw));
     const foundTerms = terms.filter(t => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(raw));
     const skills = [...new Set([...foundTech, ...foundTerms])];
