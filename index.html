@@ -20,7 +20,7 @@
   <div class="field"><label for="assistantMode">¿Cómo quieres proporcionar la información?</label><select id="assistantMode"><option value="url">Tengo el enlace de la vacante</option><option value="text">Voy a pegar la descripción</option></select></div>
   <div class="field" id="assistantUrlField"><label for="assistantUrl">Enlace de la oportunidad</label><input id="assistantUrl" type="url" placeholder="https://jobs.micro1.ai/post/..."></div>
   <div class="field hidden" id="assistantTextField"><label for="assistantText">Descripción original de la oportunidad</label><textarea id="assistantText" maxlength="20000" rows="7" placeholder="Pega aquí la descripción completa en inglés o español..."></textarea></div>
-  <div class="actions"><button type="button" class="btn" id="assistantPrepare">Preparar información</button><button type="button" class="btn ghost" id="assistantClear">Limpiar</button></div>
+  <div class="actions"><button type="button" class="btn" id="assistantPrepare" onclick="window.prepareJobAssistant()">Preparar información</button><button type="button" class="btn ghost" id="assistantClear">Limpiar</button></div>
   <div id="assistantStageNotice" class="notice" aria-live="polite"></div>
   <p class="small" style="margin-bottom:0">Asistente local sin API: detecta posibles datos en el texto pegado. Son sugerencias que debes revisar. Nada se guarda ni publica automáticamente.</p>
 </section>
@@ -255,21 +255,42 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
    if(descriptionField){descriptionField.value=raw.slice(0,20000);found.push('descripción completa');}
    return found;
  }
- document.getElementById('assistantPrepare').addEventListener('click',()=>{
-   const source=mode.value==='url'?document.getElementById('assistantUrl').value.trim():document.getElementById('assistantText').value.trim();
-   if(!source){noticeBox.textContent=mode.value==='url'?'Pega primero el enlace de la oportunidad.':'Pega primero la descripción de la oportunidad.';noticeBox.className='notice show error';return;}
-   if(mode.value==='url'&&!/^https?:\/\//i.test(source)){noticeBox.textContent='El enlace debe comenzar por https:// o http://.';noticeBox.className='notice show error';return;}
-   if(mode.value==='url'){
-     document.getElementById('sourceUrl').value=source;
-     noticeBox.textContent='Enlace transferido. Pulsa “Extraer información” en el formulario. Si la plataforma bloquea la lectura, pega aquí su descripción.';
-   }else{
-     const fields=suggestFromText(source);
-     const copied=document.getElementById('description').value;
-     noticeBox.textContent='Descripción transferida ('+copied.length+' caracteres). Campos detectados: '+(fields.length?fields.join(', '):'ninguno')+'. Revisa los resultados antes de guardar.'+(source.length>20000?' El texto superó el límite de 20.000 caracteres y se recortó.':'');
+
+ window.prepareJobAssistant=function(){
+   const noticeBox=document.getElementById('assistantStageNotice');
+   try{
+     const mode=document.getElementById('assistantMode');
+     const source=mode.value==='url'
+       ?document.getElementById('assistantUrl').value.trim()
+       :document.getElementById('assistantText').value.trim();
+     noticeBox.style.display='block';
+     if(!source){
+       noticeBox.textContent=mode.value==='url'?'Pega primero el enlace de la oportunidad.':'Pega primero la descripción de la oportunidad.';
+       noticeBox.className='notice show error'; noticeBox.style.display='block';
+       return;
+     }
+     if(mode.value==='url'&&!/^https?:\/\//i.test(source)){
+       noticeBox.textContent='El enlace debe comenzar por https:// o http://.';
+       noticeBox.className='notice show error'; noticeBox.style.display='block';
+       return;
+     }
+     if(mode.value==='url'){
+       document.getElementById('sourceUrl').value=source;
+       noticeBox.textContent='Enlace transferido. Pulsa “Extraer información” en el formulario. Si la plataforma bloquea la lectura, pega aquí la descripción.';
+     }else{
+       const fields=suggestFromText(source);
+       const copied=document.getElementById('description').value;
+       noticeBox.textContent='Descripción transferida ('+copied.length+' caracteres). Campos detectados: '+(fields.length?fields.join(', '):'ninguno')+'. Revisa los resultados antes de guardar.'+(source.length>20000?' El texto superó el límite de 20.000 caracteres y se recortó.':'');
+     }
+     noticeBox.className='notice show ok'; noticeBox.style.display='block';
+     document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
+   }catch(err){
+     noticeBox.style.display='block';
+     noticeBox.className='notice show error'; noticeBox.style.display='block';
+     noticeBox.textContent='Error del asistente: '+(err&&err.message?err.message:String(err));
    }
-   noticeBox.className='notice show ok';
-   document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
- });
+ };
+
 })();
 
 </script>
