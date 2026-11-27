@@ -202,6 +202,16 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
     const flat = raw.replace(/\s+/g, ' ');
     const detected = [];
 
+    // Transferir primero el texto completo: nunca debe depender de que funcionen
+    // las reglas de detección de título, empresa, salario u otros campos.
+    const descriptionTarget = byId('description');
+    if (descriptionTarget) {
+      descriptionTarget.value = raw.slice(0, 20000);
+      descriptionTarget.dispatchEvent(new Event('input', { bubbles: true }));
+      descriptionTarget.dispatchEvent(new Event('change', { bubbles: true }));
+      detected.push('descripción completa');
+    }
+
     const first = (lines[0] || '').replace(/^[#>*\-\s]+/, '').trim();
     const titleOnly = first.split(/\s*[|｜]\s*/)[0].trim();
     if (titleOnly.length > 2 && titleOnly.length <= 150 &&
@@ -283,8 +293,6 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
       }
     }
 
-    setField('description', raw, 20000);
-    detected.push('descripción completa');
     return { detected, length: raw.length };
   }
 
@@ -311,9 +319,12 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
         mode.value = 'text';
         toggleInputs();
         const result = suggestFromText(text);
+        const descriptionCopied = byId('description').value.length > 0;
         show(
-          'Descripción transferida (' + Math.min(result.length, 20000) +
-          ' caracteres). Campos sugeridos: ' + result.detected.join(', ') +
+          (descriptionCopied
+            ? 'Descripción transferida (' + byId('description').value.length + ' caracteres). '
+            : 'No se pudo copiar la descripción al formulario. ') +
+          'Campos sugeridos: ' + result.detected.join(', ') +
           '. Revisa los resultados antes de guardar.' +
           (result.length > 20000 ? ' El texto se recortó al máximo de 20.000 caracteres.' : ''),
           'ok'
