@@ -20,8 +20,8 @@
   <div class="field"><label for="assistantMode">¿Cómo quieres proporcionar la información?</label><select id="assistantMode"><option value="url">Tengo el enlace de la vacante</option><option value="text">Voy a pegar la descripción</option></select></div>
   <div class="field" id="assistantUrlField"><label for="assistantUrl">Enlace de la oportunidad</label><input id="assistantUrl" type="url" placeholder="https://jobs.micro1.ai/post/..."></div>
   <div class="field hidden" id="assistantTextField"><label for="assistantText">Descripción original de la oportunidad</label><textarea id="assistantText" maxlength="20000" rows="7" placeholder="Pega aquí la descripción completa en inglés o español..."></textarea></div>
-  <div class="actions"><button type="button" class="btn" id="assistantPrepare" onclick="window.prepareJobAssistant()">Preparar información</button><button type="button" class="btn ghost" id="assistantClear">Limpiar</button></div>
-  <div id="assistantStageNotice" class="notice" aria-live="polite"></div>
+  <div class="actions"><button type="button" class="btn" id="assistantPrepare">Preparar información</button><button type="button" class="btn ghost" id="assistantClear">Limpiar</button></div>
+  <div id="assistantStageNotice" class="notice" aria-live="polite" style="display:block;background:#eef2ff;color:#3730a3">Comprobando asistente local…</div>
   <p class="small" style="margin-bottom:0">Asistente local sin API: detecta posibles datos en el texto pegado. Son sugerencias que debes revisar. Nada se guarda ni publica automáticamente.</p>
 </section>
 
@@ -294,5 +294,80 @@ db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateCh
 })();
 
 </script>
+
+<script>
+(function(){
+  const notice=document.getElementById('assistantStageNotice');
+  const button=document.getElementById('assistantPrepare');
+  const byId=id=>document.getElementById(id);
+  function show(message,kind){
+    if(!notice)return;
+    notice.style.display='block';
+    notice.className='notice show '+(kind||'ok');
+    notice.textContent=message;
+  }
+  if(!button){
+    show('DIAGNÓSTICO: no se encontró el botón Preparar información. Comprueba que se reemplazó admin/index.html.','error');
+    return;
+  }
+  show('Asistente local cargado. Pulsa Preparar información para transferir el texto.','ok');
+  button.addEventListener('click',function(){
+    try{
+      const mode=byId('assistantMode')?.value||'text';
+      const source=(mode==='url'?byId('assistantUrl')?.value:byId('assistantText')?.value||'').trim();
+      if(!source){
+        show('El botón funciona, pero el cuadro de entrada está vacío. Pega la descripción y vuelve a pulsar.','error');
+        return;
+      }
+      if(mode==='url'){
+        byId('sourceUrl').value=source;
+        show('El botón funciona. El enlace se transfirió; la lectura de páginas externas puede estar bloqueada. Para completar la descripción, selecciona “Voy a pegar la descripción”.','ok');
+        return;
+      }
+      const raw=source.replace(/\r/g,'').slice(0,20000);
+      const lines=raw.split('\n').map(s=>s.trim()).filter(Boolean);
+      const set=(id,val,max=2000)=>{
+        const el=byId(id);
+        if(el&&val){el.value=String(val).trim().slice(0,max);el.dispatchEvent(new Event('input',{bubbles:true}));}
+      };
+      // Always transfer the full pasted Spanish or English text to Description.
+      set('description',raw,20000);
+
+      // Conservative, local field suggestions. Never invent a language requirement.
+      const first=(lines[0]||'').replace(/^[#>*\-\s]+/,'').trim();
+      if(first&&first.length<150&&!/^(about|overview|description|responsibilities|requirements)$/i.test(first))set('title',first,180);
+
+      let company='';
+      let m=raw.match(/(?:empresa|company|employer)\s*[:\-]\s*([^\n]{2,100})/i);
+      if(m)company=m[1].trim();
+      if(!company){
+        m=raw.match(/(?:^|\n)\s*about\s+([A-Za-z0-9][A-Za-z0-9 .&'-]{1,50})/i);
+        if(m)company=m[1].trim();
+      }
+      if(!company)company=['micro1','Mercor','XCAILE','Anyone AI'].find(x=>new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(raw))||'';
+      if(company)set('company',company,100);
+
+      m=raw.match(/(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:-|–|to)\s*(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes)|per\s+(?:hour|hr|month|year|week))?/i);
+      if(!m)m=raw.match(/(?:salary|pay|compensation|rate|salario|pago|tarifa)\s*[:\-]?\s*((?:USD|US\$|EUR)?\s?\$?\s?\d[\d,.]*)/i);
+      if(m)set('salary',m[0].replace(/\s+/g,' ').trim(),100);
+
+      const tech=['Python','React','JavaScript','Java','Node.js','Rust','GoLang','TypeScript','SQL','HTML','CSS','AWS','Docker','PHP','WordPress'];
+      const skills=tech.filter(t=>new RegExp('(^|[^A-Za-z0-9+#])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-z0-9+#]|$)','i').test(raw));
+      if(skills.length)set('skills',skills.join(', '),2000);
+
+      const languagePattern=/(?:fluent in|fluency in|proficient in|required language[s]?\s*[:\-]|idiomas? requeridos?\s*[:\-]|nivel de inglés\s*[:\-])\s*([^\n.;]{2,100})/i;
+      m=raw.match(languagePattern);
+      if(m)set('language',m[1].trim(),180);
+      else if(byId('language')&&!byId('language').value.trim())set('language','No especificado',180);
+
+      show('TRANSFERENCIA CORRECTA: '+raw.length+' caracteres enviados al campo Descripción. '+(company?'Empresa: '+company+'. ':'')+(m?'':'')+(skills.length?'Habilidades detectadas: '+skills.join(', ')+'. ':'')+'Revisa los campos antes de guardar.', 'ok');
+      byId('formCard')?.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(err){
+      show('ERROR DEL ASISTENTE: '+(err&&err.message?err.message:String(err)), 'error');
+    }
+  });
+})();
+</script>
+
 </body></html>
 ```
