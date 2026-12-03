@@ -16,12 +16,12 @@
 <main id="appView" class="hidden"><div class="row"><div><div class="small">GESTIÓN DE CONTENIDO</div><h1 class="h1">Panel de control</h1><p class="muted">Administra las ofertas y sus enlaces de referido.</p></div><button id="newJob" class="btn">+ Nueva vacante</button></div>
 
 <section class="card" id="aiAssistantCard" style="margin:18px 0;border:1px solid #c4b5fd;background:linear-gradient(135deg,#fff 0%,#f5f3ff 100%)">
-  <div class="row" style="align-items:flex-start"><div><div class="small" style="color:#6d28d9;font-weight:800">NUEVA HERRAMIENTA</div><h2 style="margin:2px 0 4px;font-size:21px">Asistente de preparación de vacantes</h2><p class="muted" style="margin:0">Pega una descripción y el sistema sugerirá campos usando reglas locales, sin enviar datos a servicios externos.</p></div><span class="pill" style="background:#ede9fe;color:#5b21b6">Etapa 2 · Asistente local</span></div>
+  <div class="row" style="align-items:flex-start"><div><div class="small" style="color:#6d28d9;font-weight:800">NUEVA HERRAMIENTA</div><h2 style="margin:2px 0 4px;font-size:21px">Asistente de preparación de vacantes</h2><p class="muted" style="margin:0">Pega una descripción en español o inglés y el sistema sugerirá campos usando reglas locales, sin enviar datos a servicios externos.</p></div><span class="pill" style="background:#ede9fe;color:#5b21b6">Etapa 2 · Asistente local</span></div>
   <div class="field"><label for="assistantMode">¿Cómo quieres proporcionar la información?</label><select id="assistantMode"><option value="url">Tengo el enlace de la vacante</option><option value="text">Voy a pegar la descripción</option></select></div>
   <div class="field" id="assistantUrlField"><label for="assistantUrl">Enlace de la oportunidad</label><input id="assistantUrl" type="url" placeholder="https://jobs.micro1.ai/post/..."></div>
-  <div class="field hidden" id="assistantTextField"><label for="assistantText">Descripción original de la oportunidad</label><textarea id="assistantText" maxlength="12000" rows="7" placeholder="Pega aquí la descripción completa en inglés o español..."></textarea></div>
+  <div class="field hidden" id="assistantTextField"><label for="assistantText">Descripción original de la oportunidad</label><textarea id="assistantText" maxlength="20000" rows="7" placeholder="Pega aquí la descripción completa en inglés o español..."></textarea></div>
   <div class="actions"><button type="button" class="btn" id="assistantPrepare">Preparar información</button><button type="button" class="btn ghost" id="assistantClear">Limpiar</button></div>
-  <div id="assistantStageNotice" class="notice" aria-live="polite"></div>
+  <div id="assistantStageNotice" class="notice" aria-live="polite" style="display:block;background:#eef2ff;color:#3730a3">Comprobando asistente local…</div>
   <p class="small" style="margin-bottom:0">Asistente local sin API: detecta posibles datos en el texto pegado. Son sugerencias que debes revisar. Nada se guarda ni publica automáticamente.</p>
 </section>
 
@@ -37,10 +37,11 @@
 <div class="field"><label for="company">Empresa o plataforma *</label><input id="company" required maxlength="100"></div>
 <div class="field"><label for="category">Categoría</label><select id="category"><option>Evaluación de IA</option><option>Anotación de datos</option><option>Video y multimedia</option><option>Idioma y audio</option><option>Ingeniería web y software</option><option>Expertos de dominio</option><option>Recopilación de datos</option><option>Búsqueda y relevancia</option><option>Calidad de datos</option><option>Proyectos freelance</option><option>Otra</option></select></div>
 <div class="field"><label for="location">Ubicación / países elegibles</label><input id="location" value="Remoto · LATAM" maxlength="160"></div>
-<div class="field"><label for="language">Idiomas requeridos</label><input id="language" maxlength="180" placeholder="Ej. Inglés B2, Español nativo o No especificado"><span class="small">Registra únicamente idiomas y niveles mencionados explícitamente en la vacante.</span></div>\n<div class="field"><label for="skills">Habilidades y tecnologías</label><textarea id="skills" maxlength="2000" placeholder="Ej. Python, React, JavaScript, APIs, bases de datos..."></textarea><span class="small">Incluye lenguajes, herramientas, conocimientos técnicos y competencias solicitadas.</span></div>
+<div class="field"><label for="language">Idiomas requeridos</label><input id="language" maxlength="180" placeholder="Ej. Inglés B2, Español nativo o No especificado"><span class="small">Registra únicamente idiomas y niveles mencionados explícitamente en la vacante.</span></div>
+<div class="field"><label for="skills">Habilidades y tecnologías</label><textarea id="skills" maxlength="2000" placeholder="Ej. Python, React, JavaScript, APIs, bases de datos..."></textarea><span class="small">Incluye lenguajes, herramientas, conocimientos técnicos y competencias solicitadas.</span></div>
 <div class="field"><label for="type">Tipo de contrato</label><input id="type" value="Contratista remoto" maxlength="120"></div>
 <div class="field"><label for="salary">Salario / tarifa</label><input id="salary" placeholder="Ej. USD 15/h o consultar tarifa" maxlength="100"></div>
-<div class="field"><label for="description">Descripción *</label><textarea id="description" required maxlength="15000"></textarea></div>
+<div class="field"><label for="description">Descripción *</label><textarea id="description" required maxlength="20000"></textarea></div>
 <div class="field"><label for="officialUrl">URL oficial de la vacante</label><input id="officialUrl" type="url" placeholder="https://..."></div>
 <div class="field"><label for="referralType">Tipo de enlace de referido *</label><select id="referralType"><option value="directo">Directo a esta vacante (micro1 / Mercor)</option><option value="general">General de la plataforma (por ejemplo, XCAILE)</option><option value="ninguno">No tiene enlace de referido</option></select><span class="small">La web pública siempre utilizará el enlace de referido elegido, nunca la URL oficial.</span></div>
 <div class="field" id="directReferralField"><label for="referralUrl">URL de referido directo</label><input id="referralUrl" type="url" placeholder="https://..."></div>
@@ -128,7 +129,7 @@ $('extractBtn').addEventListener('click',async()=>{
  const host=parsed.hostname.replace(/^www\./,'');if(!$('company').value.trim())$('company').value=host.includes('micro1')?'micro1':host.includes('mercor')?'Mercor':host.includes('xcaile')?'XCAILE':host;
  setExtractMessage('Intentando leer la información pública…');$('extractBtn').disabled=true;
  const response=await fetch(url,{method:'GET',mode:'cors'});if(!response.ok)throw new Error('La plataforma respondió '+response.status+'.');const html=await response.text();const doc=new DOMParser().parseFromString(html,'text/html');const data=findJobData(doc);
- if(data.title)$('title').value=cleanText(data.title).slice(0,180);if(data.description)$('description').value=data.description.slice(0,1500);if(data.company)$('company').value=cleanText(data.company).slice(0,100);if(data.location)$('location').value=cleanText(data.location).slice(0,160);if(data.salary)$('salary').value=cleanText(data.salary).slice(0,100);
+ if(data.title)$('title').value=cleanText(data.title).slice(0,180);if(data.description)$('description').value=data.description.slice(0,20000);if(data.company)$('company').value=cleanText(data.company).slice(0,100);if(data.location)$('location').value=cleanText(data.location).slice(0,160);if(data.salary)$('salary').value=cleanText(data.salary).slice(0,100);
  const filled=[data.title,data.description,data.company,data.location,data.salary].filter(Boolean).length;setExtractMessage(filled?`Se encontraron ${filled} datos. Revísalos y completa los campos vacíos antes de guardar.`:'No se detectaron datos estructurados. Completa el formulario manualmente.',!filled);
  }catch(err){setExtractMessage('No fue posible extraer automáticamente (la plataforma puede bloquear solicitudes externas). El enlace oficial quedó registrado. Completa el enlace de referido correspondiente antes de publicar. Completa los datos manualmente.',true);}finally{$('extractBtn').disabled=false;}
 });
@@ -157,69 +158,191 @@ $('jobsList').addEventListener('click',async e=>{const edit=e.target.closest('[d
 $('newJob').addEventListener('click',()=>{resetForm();$('formCard').scrollIntoView({behavior:'smooth'});});$('resetForm').addEventListener('click',resetForm);$('cancelEdit').addEventListener('click',resetForm);$('refresh').addEventListener('click',loadJobs);$('filter').addEventListener('input',renderList);
 db.auth.getSession().then(({data})=>showApp(data.session));db.auth.onAuthStateChange((_event,session)=>{if(!session){$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logout').classList.add('hidden');}});
 
-// Asistente local: análisis básico del texto pegado, sin llamadas externas ni API.
-(function(){
- const mode=document.getElementById('assistantMode');
- if(!mode) return;
- const urlField=document.getElementById('assistantUrlField');
- const textField=document.getElementById('assistantTextField');
- const noticeBox=document.getElementById('assistantStageNotice');
- mode.addEventListener('change',()=>{
-   urlField.classList.toggle('hidden',mode.value!=='url');
-   textField.classList.toggle('hidden',mode.value!=='text');
-   noticeBox.className='notice'; noticeBox.textContent='';
- });
- document.getElementById('assistantClear').addEventListener('click',()=>{
-   document.getElementById('assistantUrl').value='';
-   document.getElementById('assistantText').value='';
-   noticeBox.className='notice'; noticeBox.textContent='';
- });
- function suggestFromText(text){
-   const raw=text.replace(/\r/g,'');
-   const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean);
-   const flat=raw.replace(/\s+/g,' ');
-   const found=[];
-   const put=(id,value,label,max=180)=>{const el=document.getElementById(id);if(value&&!el.value.trim()){el.value=String(value).trim().slice(0,max);found.push(label);}};
-   const first=(lines[0]||'').replace(/^[#>*\-\s]+/,'').trim();
-   if(first.length>2&&first.length<=110&&!/^(about|description|responsibilities|requirements|overview|job description)$/i.test(first))put('title',first,'título');
-   let m=raw.match(/(?:company|empresa|employer|hiring organization)\s*[:\-]\s*([^\n|]{2,100})/i);
-   if(!m)m=raw.match(/(?:^|\n)\s*#{0,3}\s*about\s+([A-Za-z0-9][A-Za-z0-9 .&'-]{1,60})\s*(?=\n|$)/i);
-   if(!m)m=raw.match(/(?:^|\n)\s*([A-Za-z0-9][A-Za-z0-9 .&'-]{1,40})\s+is\s+(?:a|an|the)\s+(?:data lab|company|platform|business|technology company)/i);
-   if(m)put('company',m[1].replace(/\s+/g,' ').trim(),'empresa',100);
-   m=flat.match(/(?:location|ubicación|based in|residence)\s*[:\-]\s*([^.;|]{2,100})/i);if(m)put('location',m[1],'ubicación',160);
-   else if(/global\s*,?\s*fully remote|worldwide\s*,?\s*remote/i.test(flat))put('location','Global · Remoto','ubicación',160);
-   else {m=flat.match(/\b(LATAM|Latin America|Colombia|Mexico|Argentina|Peru|Chile|Brazil|remote worldwide)\b/i);if(m)put('location',/remote|remoto/i.test(flat)?'Remoto · '+m[1]:m[1],'ubicación',160);}
-   m=raw.match(/(?:languages? required|language requirements?|idiomas? requeridos?|requisito[s]? de idioma[s]?)\\s*[:\\-]\\s*([^\\n.;]{2,120})/i);if(m)put('language',m[1].trim(),'idiomas',180);else if(/\\b(english|inglés|spanish|español|portuguese|portugués|french|francés|german|alemán|bilingual|bilingüe)\\b/i.test(flat)&&/\\b(required|requirement|proficien|fluency|native|nivel|idioma|language|bilingual|bilingüe)\\b/i.test(flat)){const langs=[...new Set((flat.match(/\\b(english|inglés|spanish|español|portuguese|portugués|french|francés|german|alemán)\\b/gi)||[]).map(x=>x.toLowerCase()))];if(langs.length)put('language',langs.join(', '),'idiomas',180);}
-   if(/\b(contractor|independent contractor|freelance)\b/i.test(flat)){const hrs=flat.match(/(?:~|approximately|about)?\s*(\d{1,2})\s*hours?\s*(?:per|a)\s*week/i);put('type','Contratista'+(hrs?' · '+hrs[1]+' horas/semana':' / freelance'),'modalidad',120);}else if(/\b(full[- ]time|part[- ]time)\b/i.test(flat))put('type',/part[- ]time/i.test(flat)?'Medio tiempo':'Tiempo completo','modalidad',120);
-   m=raw.match(/(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:-|–|to)\s*(?:USD\s*)?\$\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|month|year|week|hora|mes)|per\s+(?:hour|hr|month|year|week))?/i);
-   if(!m)m=raw.match(/(?:salary|pay|compensation|rate|payment|salario|pago|tarifa)\s*[:\-]?\s*((?:USD|US\$|\$|EUR)?\s?\d[\d,.]*(?:\s?\/\s?(?:hour|hr|h|month|mo|year|mes|hora))?)/i);
-   if(m)put('salary',(m[1]||m[0]).replace(/\s+/g,' ').trim(),'salario/tarifa',100);
-   const cats=[[/video annotation|video recording|multimedia/,'Video y multimedia'],[/data annotation|labeling|labelling|image annotation/,'Anotación de datos'],[/audio|speech|transcri|voice recording|linguistic/,'Idioma y audio'],[/software engineer|developer|wordpress|frontend|backend/,'Ingeniería web y software'],[/search quality|search evaluator|relevance|ads evaluator/,'Búsqueda y relevancia'],[/data quality|quality analyst|data validation/,'Calidad de datos'],[/ai trainer|model evaluator|ai evaluator|model evaluation|red team/,'Evaluación de IA'],[/expert|subject matter|accountant|lawyer|medical|finance/,'Expertos de dominio'],[/data collection|data collector/,'Recopilación de datos']];
-   for(const [re,cat] of cats){if(re.test(flat.toLowerCase())){const el=document.getElementById('category');if([...el.options].some(o=>o.text===cat)){el.value=cat;found.push('categoría');}break;}}
-   const tech=['Python','React','JavaScript','Java','Node.js','Rust','GoLang','Go','TypeScript','SQL','HTML','CSS','AWS','Azure','Docker','Kubernetes','PHP','WordPress','C++','C#'];
-   const detected=tech.filter(t=>new RegExp('(^|[^A-Za-z0-9+#])'+t.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'([^A-Za-z0-9+#]|$)','i').test(raw));
-   const skillLines=raw.match(/(?:required skills|technical skills|skills required|habilidades|technologies)\\s*[:\\n]+([\\s\\S]{0,500}?)(?=\\n\\s*(?:about |job type|location|what you|responsibilities|required qualifications|requirements|$))/i);
-   const skillText=detected.length?detected.join(', '):(skillLines?skillLines[1].split(/\\n/).map(x=>x.replace(/^[-*#\\s]+/,'').trim()).filter(Boolean).slice(0,25).join(', '):'');
-   put('skills',skillText,'habilidades',2000);
-   put('description',raw,'descripción',raw.length);
-   return found;
- }
- document.getElementById('assistantPrepare').addEventListener('click',()=>{
-   const source=mode.value==='url'?document.getElementById('assistantUrl').value.trim():document.getElementById('assistantText').value.trim();
-   if(!source){noticeBox.textContent=mode.value==='url'?'Pega primero el enlace de la oportunidad.':'Pega primero la descripción de la oportunidad.';noticeBox.className='notice show error';return;}
-   if(mode.value==='url'&&!/^https?:\/\//i.test(source)){noticeBox.textContent='El enlace debe comenzar por https:// o http://.';noticeBox.className='notice show error';return;}
-   if(mode.value==='url'){
-     document.getElementById('sourceUrl').value=source;
-     noticeBox.textContent='Enlace transferido. Pulsa “Extraer información” en el formulario. Si la plataforma bloquea la lectura, pega aquí su descripción.';
-   }else{
-     const fields=suggestFromText(source);
-     noticeBox.textContent=fields.length?'Se copió la descripción y se sugirieron: '+fields.join(', ')+'. Revisa los resultados; pueden contener errores. Los campos que ya tenían contenido no se sobrescribieron.':'Se copió la descripción. No se detectaron otros campos con suficiente confianza; complétalos manualmente.';
-   }
-   noticeBox.className='notice show ok';
-   document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'});
- });
-})();
+// El asistente local se carga en un script independiente al final del documento.
 
 </script>
+
+<script>
+/* Asistente local unificado. No utiliza API ni servicios externos. */
+(function () {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const mode = byId('assistantMode');
+  const urlInput = byId('assistantUrl');
+  const textInput = byId('assistantText');
+  const urlField = byId('assistantUrlField');
+  const textField = byId('assistantTextField');
+  const notice = byId('assistantStageNotice');
+  const prepareButton = byId('assistantPrepare');
+  const clearButton = byId('assistantClear');
+  if (!mode || !urlInput || !textInput || !prepareButton || !notice) return;
+
+  function show(message, kind) {
+    notice.style.display = 'block';
+    notice.className = 'notice show ' + (kind === 'error' ? 'error' : 'ok');
+    notice.textContent = message;
+  }
+  function toggleInputs() {
+    const useText = mode.value === 'text';
+    urlField.classList.toggle('hidden', useText);
+    textField.classList.toggle('hidden', !useText);
+  }
+  function setField(id, value, maxLength) {
+    const el = byId(id);
+    if (!el || value === undefined || value === null || !String(value).trim()) return false;
+    el.value = String(value).trim().slice(0, maxLength || 2000);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+
+  function suggestFromText(input) {
+    const raw = String(input || '').replace(/\r/g, '').trim();
+    const lines = raw.split('\n').map(s => s.trim()).filter(Boolean);
+    const flat = raw.replace(/\s+/g, ' ');
+    const detected = [];
+
+    const first = (lines[0] || '').replace(/^[#>*\-\s]+/, '').trim();
+    const titleOnly = first.split(/\s*[|｜]\s*/)[0].trim();
+    if (titleOnly.length > 2 && titleOnly.length <= 150 &&
+        !/^(about|overview|description|responsibilities|requirements|job description|requisitos principales)$/i.test(titleOnly)) {
+      if (setField('title', titleOnly, 180)) detected.push('título');
+    }
+
+    let m = raw.match(/(?:company|empresa|empleador|organización contratante|organizacion contratante)\s*[:\-]\s*([^\n|]{2,100})/i);
+    if (!m) m = raw.match(/(?:^|\n)\s*#{0,3}\s*(?:sobre|acerca de|about)\s+([A-Za-z0-9][A-Za-z0-9 .&'-]{1,60})\s*(?=\n|$)/i);
+    let company = m ? m[1].replace(/\s+/g, ' ').trim() : '';
+    if (!company) company = ['micro1', 'Mercor', 'XCAILE', 'Anyone AI'].find(name =>
+      new RegExp('(^|[^A-Za-z0-9])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z0-9]|$)', 'i').test(raw)
+    ) || '';
+    if (company && setField('company', company, 100)) detected.push('empresa');
+
+    m = flat.match(/(?:location|ubicación|ubicacion|países elegibles|paises elegibles|lugar de trabajo|basado en|residencia|modalidad)\s*[:\-]\s*([^.;|]{2,100})/i);
+    if (m) {
+      if (setField('location', m[1], 160)) detected.push('ubicación');
+    } else if (/100\s*%\s*remot[oa]|totalmente\s+remot[oa]|completamente\s+remot[oa]|trabajo\s+remoto|remoto\s+desde\s+cualquier\s+parte|global\s*,?\s*fully remote|worldwide\s*,?\s*remote|global\s+remote/i.test(flat)) {
+      if (setField('location', 'Remoto · Global', 160)) detected.push('ubicación');
+    } else {
+      m = flat.match(/\b(LATAM|Latin America|Colombia|Mexico|Argentina|Peru|Chile|Brazil|remote worldwide)\b/i);
+      if (m && setField('location', /remote|remoto/i.test(flat) ? 'Remoto · ' + m[1] : m[1], 160)) detected.push('ubicación');
+    }
+
+    // No inventar idiomas: solo registrar requisitos explícitos.
+    m = raw.match(/(?:languages? required|language requirements?|required language[s]?|idiomas? requeridos?|requisito[s]? de idioma[s]?|idiomas|lenguas requeridas|requisitos lingüísticos|requisitos linguisticos)\s*[:\-]\s*([^\n.;]{2,120})/i);
+    if (!m) {
+      const explicit = flat.match(/(?:fluent in|fluency in|proficient in|native(?:-level)? in|bilingual in|english level|spanish level|nivel de inglés|nivel de espanol|nivel de español|inglés|español|portugués|francés)\s*(?:nivel\s*)?(?:[:\-]\s*)?((?:nativo|avanzado|intermedio|básico|basico|B1|B2|C1|C2|A1|A2|native|fluent|advanced|intermediate|basic)?(?:\s*(?:,|\/|y)\s*(?:inglés|español|portugués|francés|nativo|avanzado|intermedio|básico|basico|B1|B2|C1|C2|A1|A2))?)/i);
+      if (explicit) m = [explicit[0], explicit[0]];
+    }
+    if (m) {
+      if (setField('language', m[1].trim(), 180)) detected.push('idiomas');
+    } else {
+      setField('language', 'No especificado', 180);
+      detected.push('idiomas (no especificado)');
+    }
+
+    if (/\b(contractor|independent contractor|freelance|contratista|prestación de servicios|prestacion de servicios|por proyecto|trabajo independiente)\b/i.test(flat)) {
+      const hours = flat.match(/(?:~|approximately|about|aproximadamente)?\s*(\d{1,2})\s*(?:hours?|horas?)\s*(?:per|a la|por)\s*(?:week|semana)/i);
+      if (setField('type', 'Contratista independiente' + (hours ? ' · ' + hours[1] + ' horas/semana' : ''), 120)) detected.push('modalidad');
+      if (!hours && /dedicación|dedicacion|horario|horas por semana/i.test(flat)) detected.push('dedicación no especificada');
+    } else if (/\b(full[- ]time|part[- ]time|tiempo completo|jornada completa|medio tiempo|tiempo parcial)\b/i.test(flat)) {
+      if (setField('type', /part[- ]time|medio tiempo|tiempo parcial/i.test(flat) ? 'Medio tiempo' : 'Tiempo completo', 120)) detected.push('modalidad');
+    }
+
+    m = raw.match(/(?:USD|US\$|EUR|COP)?\s*\$?\s*\d[\d,.]*\s*(?:-|–|to|a)\s*(?:(?:USD|US\$|EUR|COP)\s*)?\$?\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes|semana)|per\s+(?:hour|hr|month|year|week)|por\s+(?:hora|mes|semana|año|ano))?/i);
+    if (!m) m = raw.match(/(?:USD|US\$|EUR|COP)\s*\d[\d,.]*\s*(?:\/\s*(?:hour|hr|h|month|mo|year|week|hora|mes|semana)|per\s+(?:hour|hr|month|year|week)|por\s+(?:hora|mes|semana|año|ano))/i);
+    if (!m) m = raw.match(/(?:salary|pay|compensation|rate|payment|salario|pago|tarifa|remuneración|remuneracion|compensación|compensacion)\s*[:\-]?\s*((?:USD|US\$|EUR|COP)?\s?\$?\s?\d[\d,.]*(?:\s?\/\s?(?:hour|hr|h|month|mo|year|mes|hora|semana)|\s+por\s+(?:hora|mes|semana|año|ano))?)/i);
+    if (m && setField('salary', m[0].replace(/\s+/g, ' ').trim(), 100)) detected.push('salario/tarifa');
+
+    const tech = ['Python','React','JavaScript','Java','Node.js','Next.js','Rust','GoLang','Go','TypeScript','SQL','HTML','CSS','AWS','Azure','Docker','Kubernetes','PHP','WordPress','C++','C#','React Native','Android','iOS','DevOps','QA','IoT'];
+    const terms = ['frontend','front-end','backend','back-end','full-stack','full stack','APIs','databases','debugging','software development','code evaluation','architecture','data annotation','transcription','video recording','customer support','análisis de datos','analisis de datos','atención al cliente','atencion al cliente','gestión de proyectos','gestion de proyectos','comunicación','comunicacion','redacción','redaccion','investigación','investigacion','evaluación de modelos','evaluacion de modelos','control de calidad','resolución de problemas','resolucion de problemas','pensamiento crítico','pensamiento critico','Microsoft Excel','Google Sheets','Power BI','Figma','WordPress','SEO','marketing digital','desarrollo de software','revisión de código','revision de codigo','diseño de sistemas','desarrollo full stack','aplicaciones móviles','aplicaciones moviles','automatización','automatizacion','seguridad informática','seguridad informatica','infraestructura','optimización de rendimiento','optimizacion de rendimiento','pensamiento crítico','pensamiento critico','comunicación escrita','comunicacion escrita'];
+    const foundTech = tech.filter(t => new RegExp('(^|[^A-Za-z0-9+#])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z0-9+#]|$)', 'i').test(raw));
+    const foundTerms = terms.filter(t => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(raw));
+    const skills = [...new Set([...foundTech, ...foundTerms])];
+    if (skills.length && setField('skills', skills.join(', '), 2000)) detected.push('habilidades');
+
+    const categories = [
+      [/video annotation|video recording|multimedia/i, 'Video y multimedia'],
+      [/data annotation|labeling|labelling|image annotation/i, 'Anotación de datos'],
+      [/audio|speech|transcri|voice recording|linguistic/i, 'Idioma y audio'],
+      [/software engineer|developer|wordpress|frontend|backend|full.stack/i, 'Ingeniería web y software'],
+      [/search quality|search evaluator|relevance|ads evaluator/i, 'Búsqueda y relevancia'],
+      [/data quality|quality analyst|data validation/i, 'Calidad de datos'],
+      [/ai trainer|model evaluator|ai evaluator|model evaluation|red team/i, 'Evaluación de IA'],
+      [/expert|subject matter|accountant|lawyer|medical|finance/i, 'Expertos de dominio'],
+      [/data collection|data collector/i, 'Recopilación de datos']
+    ];
+    for (const [pattern, category] of categories) {
+      if (pattern.test(flat)) {
+        const select = byId('category');
+        if ([...select.options].some(option => option.text === category)) {
+          select.value = category;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          detected.push('categoría');
+        }
+        break;
+      }
+    }
+
+    setField('description', raw, 20000);
+    detected.push('descripción completa');
+    return { detected, length: raw.length };
+  }
+
+  mode.addEventListener('change', () => {
+    toggleInputs();
+    show('Introduce la información de la vacante.', 'ok');
+  });
+
+  clearButton.addEventListener('click', () => {
+    urlInput.value = '';
+    textInput.value = '';
+    mode.value = 'text';
+    toggleInputs();
+    show('Campos del asistente limpiados.', 'ok');
+  });
+
+  prepareButton.addEventListener('click', () => {
+    try {
+      const text = textInput.value.trim();
+      const url = urlInput.value.trim();
+
+      // Si hay texto pegado, se procesa primero aunque el selector esté en modo URL.
+      if (text) {
+        mode.value = 'text';
+        toggleInputs();
+        const result = suggestFromText(text);
+        show(
+          'Descripción transferida (' + Math.min(result.length, 20000) +
+          ' caracteres). Campos sugeridos: ' + result.detected.join(', ') +
+          '. Revisa los resultados antes de guardar.' +
+          (result.length > 20000 ? ' El texto se recortó al máximo de 20.000 caracteres.' : ''),
+          'ok'
+        );
+        byId('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      if (url) {
+        if (!/^https?:\/\//i.test(url)) {
+          show('El enlace debe comenzar por https:// o http://.', 'error');
+          return;
+        }
+        byId('sourceUrl').value = url;
+        show('Enlace transferido al formulario. Pulsa «Extraer información». Si la plataforma bloquea la lectura, pega la descripción completa en el asistente.', 'ok');
+        return;
+      }
+
+      show('Pega la descripción o introduce el enlace de la vacante.', 'error');
+    } catch (error) {
+      show('Error del asistente: ' + (error && error.message ? error.message : String(error)), 'error');
+    }
+  });
+
+  mode.value = 'text';
+  toggleInputs();
+  show('Asistente local listo. Pega la descripción en inglés o español y pulsa «Preparar información».', 'ok');
+})();
+</script>
+
 </body></html>
 ```
