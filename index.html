@@ -191,6 +191,51 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
 .talent-form-grid{grid-template-columns:1fr}
 .talent-field.full{grid-column:auto}
 }
+
+/* Talent Network prominence */
+.navlinks .nav-talent{background:#f3e8ff;color:#6d28d9;padding:10px 14px;border-radius:10px;font-weight:850}
+.talent-feature{margin:28px 0 42px;background:linear-gradient(120deg,#111827 0%,#25205a 58%,#4c1d95 100%);color:#fff;border-radius:26px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1fr .92fr;gap:28px;align-items:center;position:relative;overflow:hidden;box-shadow:0 22px 55px #312e811c}
+.talent-feature:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-150px;box-shadow:0 0 0 38px #ffffff08,0 0 0 76px #ffffff05;pointer-events:none}
+.talent-feature-copy,.talent-feature-panel{position:relative;z-index:1}
+.talent-feature .kicker{color:#c4b5fd}
+.talent-feature h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.06;letter-spacing:-.055em;max-width:600px;margin:10px 0 14px}
+.talent-feature-copy>p{color:#e2e8f0;max-width:590px;font-size:1.02rem}
+.talent-benefits{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:22px 0 24px;padding:0;list-style:none}
+.talent-benefits li{display:flex;gap:9px;align-items:flex-start;color:#f1f5f9;font-size:.88rem}
+.talent-benefits li:before{content:"✓";display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:7px;background:#ffffff18;color:#c4b5fd;font-weight:900}
+.talent-feature .btn{background:#fff;color:#312e81;padding:13px 19px}
+.talent-feature .btn:hover{background:#ede9fe}
+.talent-feature-note{font-size:.76rem;color:#cbd5e1;margin:12px 0 0}
+.talent-feature-panel{background:#ffffff12;border:1px solid #ffffff25;border-radius:19px;padding:22px;backdrop-filter:blur(5px)}
+.talent-feature-panel h3{font-size:1.12rem;margin:0 0 13px}
+.talent-step{display:flex;gap:12px;padding:12px 0;border-top:1px solid #ffffff20}
+.talent-step b{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:9px;background:#ffffff18;color:#ddd6fe;font-size:.78rem}
+.talent-step strong,.talent-step small{display:block}
+.talent-step strong{font-size:.88rem}
+.talent-step small{font-size:.78rem;color:#cbd5e1;margin-top:2px}
+.talent-section{background:linear-gradient(135deg,#f5f3ff,#eff6ff);border:1px solid #c4b5fd;box-shadow:0 12px 35px #7c3aed0d}
+.talent-copy h2{color:#1e1b4b}
+.talent-form{scroll-margin-top:95px}
+.talent-form>h3{font-size:1.25rem}
+.talent-form .btn{width:100%;margin-top:4px}
+.talent-form .talent-notice{line-height:1.5}
+@media(max-width:760px){.talent-feature{grid-template-columns:1fr;margin:20px 0 32px;padding:23px}.talent-benefits{grid-template-columns:1fr}.talent-feature-panel{padding:18px}.navlinks .nav-talent{display:inline-flex;padding:8px 10px;font-size:.78rem}}
+
+
+/* Talent Network conversion and trust */
+.talent-why{margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.talent-why article{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:14px}
+.talent-why strong{display:block;color:#fff;font-size:.86rem;margin-bottom:4px}
+.talent-why span{display:block;color:#dbeafe;font-size:.76rem;line-height:1.45}
+.talent-trust{display:flex;flex-wrap:wrap;gap:9px 16px;margin:14px 0 0;color:#e0e7ff;font-size:.78rem}
+.talent-trust span:before{content:'✓';color:#c4b5fd;font-weight:900;margin-right:6px}
+.talent-faq{margin-top:22px;border-top:1px solid #ddd6fe;padding-top:18px}
+.talent-faq h3{font-size:1.05rem;margin:0 0 10px;color:#1e1b4b}
+.talent-faq details{border:1px solid #e2e8f0;border-radius:11px;padding:12px 14px;background:#fff;margin:8px 0}
+.talent-faq summary{cursor:pointer;font-weight:800;color:#334155;font-size:.86rem}
+.talent-faq details p{color:#64748b;font-size:.82rem;line-height:1.5;margin:9px 0 0}
+@media(max-width:760px){.talent-why{grid-template-columns:1fr}.talent-trust{display:grid;gap:7px}}
+
 </style>
 </head>
 <body>
@@ -213,7 +258,7 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
     <nav class="navlinks">
       <a href="#oportunidades">Oportunidades</a>
       <a href="#recursos">Recursos</a>
-      <a href="#talent-network">Talent Network</a>
+      <a class="nav-talent" href="#talent-network">Talent Network</a>
       <a href="#evaluacion">Evaluación gratuita</a>
       <a href="#servicios">Inglés para oportunidades</a>
       <a class="nav-cta" href="#oportunidades">Explorar vacantes ↗</a>
@@ -234,7 +279,7 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
       </p>
       <div class="hero-actions">
         <a class="btn" href="#oportunidades">Explorar oportunidades <span>→</span></a>
-        <a class="btn light" href="#evaluacion">Evaluar mi perfil gratis</a>
+        <a class="btn light" href="#talent-network">Únete a Talent Network ↗</a>
       </div>
       <div class="microcopy">
         Publicaciones con enlaces a la fuente oficial. Comprueba siempre requisitos, país elegible y vigencia.
@@ -249,6 +294,59 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
 </section>
 
 <main class="wrap">
+
+<section class="talent-feature" aria-labelledby="talent-feature-title">
+  <div class="talent-feature-copy">
+    <span class="kicker">AI WORK LATAM · TALENT NETWORK</span>
+    <h2>Tu próximo proyecto internacional puede empezar aquí.</h2>
+    <p>Conecta tu perfil profesional con una red enfocada en oportunidades de inteligencia artificial, tecnología y trabajo remoto para talento latinoamericano.</p>
+    <ul class="talent-benefits">
+      <li>Comparte tu experiencia una sola vez.</li>
+      <li>Da visibilidad a tus habilidades y especialización.</li>
+      <li>Recibe comunicaciones sobre oportunidades si lo autorizas.</li>
+      <li>Accede a información y recursos para tu desarrollo profesional.</li>
+    </ul>
+    <a class="btn" href="#talent-registration-form">Quiero unirme a Talent Network <span>→</span></a>
+    <p class="talent-feature-note">Registro gratuito. No garantiza empleo, entrevista ni selección.</p>
+    <div class="talent-trust" aria-label="Información del registro"><span>Registro gratuito</span><span>CV privado</span><span>Comunicaciones opcionales</span></div>
+  </div>
+  <div class="talent-feature-panel">
+    <h3>Así funciona</h3>
+    <div class="talent-step"><b>01</b><div><strong>Completa tu perfil básico</strong><small>Nombre, correo, país, especialización e inglés.</small></div></div>
+    <div class="talent-step"><b>02</b><div><strong>Verifica tu correo y adjunta tu CV</strong><small>Tu documento se guarda de forma privada.</small></div></div>
+    <div class="talent-step"><b>03</b><div><strong>Forma parte de la red</strong><small>Podrás recibir novedades y oportunidades según tus autorizaciones y perfil.</small></div></div>
+    <div class="talent-why" aria-label="Ventajas de unirte"><article><strong>Más visibilidad</strong><span>Presenta tu perfil y áreas de especialización.</span></article><article><strong>Información relevante</strong><span>Conoce convocatorias y recursos profesionales.</span></article><article><strong>Sin costo</strong><span>La inscripción a Talent Network es gratuita.</span></article></div>
+  </div>
+</section>
+<section class="section" id="talent-network">
+ <div class="talent-section">
+  <div class="talent-copy"><span class="kicker">TALENT NETWORK</span><h2>Tu talento puede llegar más lejos.</h2><p>Forma parte de una red de profesionales latinoamericanos interesados en oportunidades internacionales de inteligencia artificial y tecnología.</p><ul class="talent-points"><li>Un registro breve y sencillo.</li><li>Tu CV nos ayuda a conocer tu experiencia y habilidades.</li><li>Podrás recibir información sobre oportunidades si lo autorizas.</li></ul><p class="talent-hint">El registro no garantiza una vacante, entrevista ni contratación.</p></div>
+  <div class="talent-form"><h3 style="margin:0 0 5px">Únete a Talent Network</h3><p style="margin:0 0 18px;color:var(--muted);font-size:.86rem">Completa tus datos básicos y adjunta tu CV.</p>
+   <form id="talentRegistrationForm" novalidate>
+    <div class="talent-form-grid">
+     <div class="talent-field"><label for="tn-name">Nombre completo *</label><input id="tn-name" name="full_name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
+     <div class="talent-field"><label for="tn-email">Correo electrónico *</label><input id="tn-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@correo.com"></div>
+     <div class="talent-field"><label for="tn-country">País de residencia *</label><select id="tn-country" name="country" required><option value="">Selecciona tu país</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro</option></select></div>
+     <div class="talent-field"><label for="tn-specialty">Especialización *</label><select id="tn-specialty" name="specialization" required><option value="">Selecciona un área</option><option>AI Trainer / AI Evaluator</option><option>Data Annotation</option><option>Software Development</option><option>Data Science / Analytics</option><option>Engineering</option><option>Finance / Legal / Healthcare</option><option>Marketing / Business</option><option>Design / Multimedia</option><option>Other</option></select></div>
+     <div class="talent-field full"><label for="tn-english">Nivel de inglés *</label><select id="tn-english" name="english_level" required><option value="">Selecciona tu nivel</option><option>Básico</option><option>Intermedio</option><option>Avanzado</option><option>Fluido</option><option>Nativo</option></select></div>
+     <div class="talent-field full"><label for="tn-cv">Adjunta tu CV *</label><input id="tn-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><p class="talent-hint">PDF, DOC o DOCX. Tamaño máximo: 5 MB.</p></div>
+    </div>
+    <div class="talent-consents"><label><input type="checkbox" name="consent_registration" required><span>Autorizo el tratamiento de mis datos personales para gestionar mi inscripción en Talent Network, de acuerdo con la política de privacidad. *</span></label><label><input type="checkbox" name="consent_contact"><span>Autorizo recibir comunicaciones sobre oportunidades laborales y novedades de AI WORK LATAM. (Opcional)</span></label></div>
+    <div class="talent-field full"><div id="talentTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGvuftum4moZV_ty"></div></div>
+    <button class="btn" type="submit" id="talentSubmit">Enviar código de verificación</button>
+    <div id="talentStatus" class="talent-notice" role="status" aria-live="polite">Te enviaremos un código de seis dígitos. Tu CV se cargará de forma privada después de verificar tu correo.</div>
+    <div id="talentVerifyPanel" class="talent-field full" hidden style="margin-top:16px"><label for="tn-code">Código de verificación *</label><input id="tn-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"><button class="btn" type="button" id="talentVerifyBtn" style="margin-top:10px">Verificar correo y completar registro</button><p class="talent-hint">Revisa también la carpeta de correo no deseado.</p></div>
+   </form>
+  </div>
+ </div>
+ <div class="talent-faq" aria-label="Preguntas frecuentes de Talent Network">
+  <h3>Antes de unirte, esto es lo que debes saber</h3>
+  <details><summary>¿Registrarme garantiza que conseguiré empleo?</summary><p>No. Talent Network facilita la organización de perfiles y la difusión de oportunidades, pero no garantiza entrevistas, selección ni contratación.</p></details>
+  <details><summary>¿Tiene algún costo el registro?</summary><p>No. La inscripción a Talent Network es gratuita.</p></details>
+  <details><summary>¿Mi CV será público?</summary><p>No. El CV se almacena en un espacio privado. No debe compartirse con empresas u otras organizaciones sin la autorización específica que corresponda.</p></details>
+  <details><summary>¿Tengo que autorizar comunicaciones?</summary><p>No. La autorización para recibir comunicaciones es opcional y está separada del consentimiento necesario para gestionar tu inscripción.</p></details>
+ </div>
+</section>
 
 <section class="section" id="oportunidades">
   <div class="section-head">
@@ -556,28 +654,7 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
   </div>
  </section>
  
-<section class="section" id="talent-network">
- <div class="talent-section">
-  <div class="talent-copy"><span class="kicker">TALENT NETWORK</span><h2>Tu talento puede llegar más lejos.</h2><p>Forma parte de una red de profesionales latinoamericanos interesados en oportunidades internacionales de inteligencia artificial y tecnología.</p><ul class="talent-points"><li>Un registro breve y sencillo.</li><li>Tu CV nos ayuda a conocer tu experiencia y habilidades.</li><li>Podrás recibir información sobre oportunidades si lo autorizas.</li></ul><p class="talent-hint">El registro no garantiza una vacante, entrevista ni contratación.</p></div>
-  <div class="talent-form"><h3 style="margin:0 0 5px">Únete a Talent Network</h3><p style="margin:0 0 18px;color:var(--muted);font-size:.86rem">Completa tus datos básicos y adjunta tu CV.</p>
-   <form id="talentRegistrationForm" novalidate>
-    <div class="talent-form-grid">
-     <div class="talent-field"><label for="tn-name">Nombre completo *</label><input id="tn-name" name="full_name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
-     <div class="talent-field"><label for="tn-email">Correo electrónico *</label><input id="tn-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@correo.com"></div>
-     <div class="talent-field"><label for="tn-country">País de residencia *</label><select id="tn-country" name="country" required><option value="">Selecciona tu país</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro</option></select></div>
-     <div class="talent-field"><label for="tn-specialty">Especialización *</label><select id="tn-specialty" name="specialization" required><option value="">Selecciona un área</option><option>AI Trainer / AI Evaluator</option><option>Data Annotation</option><option>Software Development</option><option>Data Science / Analytics</option><option>Engineering</option><option>Finance / Legal / Healthcare</option><option>Marketing / Business</option><option>Design / Multimedia</option><option>Other</option></select></div>
-     <div class="talent-field full"><label for="tn-english">Nivel de inglés *</label><select id="tn-english" name="english_level" required><option value="">Selecciona tu nivel</option><option>Básico</option><option>Intermedio</option><option>Avanzado</option><option>Fluido</option><option>Nativo</option></select></div>
-     <div class="talent-field full"><label for="tn-cv">Adjunta tu CV *</label><input id="tn-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><p class="talent-hint">PDF, DOC o DOCX. Tamaño máximo: 5 MB.</p></div>
-    </div>
-    <div class="talent-consents"><label><input type="checkbox" name="consent_registration" required><span>Autorizo el tratamiento de mis datos personales para gestionar mi inscripción en Talent Network, de acuerdo con la política de privacidad. *</span></label><label><input type="checkbox" name="consent_contact"><span>Autorizo recibir comunicaciones sobre oportunidades laborales y novedades de AI WORK LATAM. (Opcional)</span></label></div>
-    <div class="talent-field full"><div id="talentTurnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGvuftum4moZV_ty"></div></div>
-    <button class="btn" type="submit" id="talentSubmit">Enviar código de verificación</button>
-    <div id="talentStatus" class="talent-notice" role="status" aria-live="polite">Te enviaremos un código de seis dígitos. Tu CV se cargará de forma privada después de verificar tu correo.</div>
-    <div id="talentVerifyPanel" class="talent-field full" hidden style="margin-top:16px"><label for="tn-code">Código de verificación *</label><input id="tn-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"><button class="btn" type="button" id="talentVerifyBtn" style="margin-top:10px">Verificar correo y completar registro</button><p class="talent-hint">Revisa también la carpeta de correo no deseado.</p></div>
-   </form>
-  </div>
- </div>
-</section>
+
 <section class="section" id="evaluacion">
 <div class="service-band">
   <div class="service-copy">
