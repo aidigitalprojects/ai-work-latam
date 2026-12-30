@@ -222,6 +222,14 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
 @media(max-width:760px){.talent-feature{grid-template-columns:1fr;margin:20px 0 32px;padding:23px}.talent-benefits{grid-template-columns:1fr}.talent-feature-panel{padding:18px}.navlinks .nav-talent{display:inline-flex;padding:8px 10px;font-size:.78rem}}
 
 
+/* Talent Network compact presentation */
+.talent-feature-compact{display:block;margin:18px 0 28px;padding:24px 28px;border-radius:20px}
+.talent-feature-compact .talent-feature-copy{max-width:760px}
+.talent-feature-compact h2{font-size:clamp(1.55rem,2.8vw,2.15rem);line-height:1.12;margin:7px 0 9px;max-width:720px}
+.talent-feature-compact .talent-feature-copy>p{font-size:.92rem;margin:0 0 14px;max-width:700px}
+.talent-feature-compact .talent-feature-note{font-size:.73rem;margin:9px 0 0}
+@media(max-width:760px){.talent-feature-compact{margin:14px 0 22px;padding:20px}.talent-feature-compact h2{font-size:1.55rem}}
+
 /* Talent Network conversion and trust */
 .talent-why{margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .talent-why article{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:14px}
@@ -239,13 +247,6 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
 </style>
 </head>
 <body>
-
-<div class="topbar">
-  <div class="wrap">
-    <span>🌎 Talento LATAM para oportunidades internacionales</span>
-    <span>Empleos · Proyectos por contrato · Recursos profesionales</span>
-  </div>
-</div>
 
 <header class="nav-shell">
   <div class="wrap nav">
@@ -295,27 +296,13 @@ h2{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.045em;m
 
 <main class="wrap">
 
-<section class="talent-feature" aria-labelledby="talent-feature-title">
+<section class="talent-feature talent-feature-compact" aria-labelledby="talent-feature-title">
   <div class="talent-feature-copy">
     <span class="kicker">AI WORK LATAM · TALENT NETWORK</span>
-    <h2>Tu próximo proyecto internacional puede empezar aquí.</h2>
-    <p>Conecta tu perfil profesional con una red enfocada en oportunidades de inteligencia artificial, tecnología y trabajo remoto para talento latinoamericano.</p>
-    <ul class="talent-benefits">
-      <li>Comparte tu experiencia una sola vez.</li>
-      <li>Da visibilidad a tus habilidades y especialización.</li>
-      <li>Recibe comunicaciones sobre oportunidades si lo autorizas.</li>
-      <li>Accede a información y recursos para tu desarrollo profesional.</li>
-    </ul>
-    <a class="btn" href="#talent-registration-form">Quiero unirme a Talent Network <span>→</span></a>
-    <p class="talent-feature-note">Registro gratuito. No garantiza empleo, entrevista ni selección.</p>
-    <div class="talent-trust" aria-label="Información del registro"><span>Registro gratuito</span><span>CV privado</span><span>Comunicaciones opcionales</span></div>
-  </div>
-  <div class="talent-feature-panel">
-    <h3>Así funciona</h3>
-    <div class="talent-step"><b>01</b><div><strong>Completa tu perfil básico</strong><small>Nombre, correo, país, especialización e inglés.</small></div></div>
-    <div class="talent-step"><b>02</b><div><strong>Verifica tu correo y adjunta tu CV</strong><small>Tu documento se guarda de forma privada.</small></div></div>
-    <div class="talent-step"><b>03</b><div><strong>Forma parte de la red</strong><small>Podrás recibir novedades y oportunidades según tus autorizaciones y perfil.</small></div></div>
-    <div class="talent-why" aria-label="Ventajas de unirte"><article><strong>Más visibilidad</strong><span>Presenta tu perfil y áreas de especialización.</span></article><article><strong>Información relevante</strong><span>Conoce convocatorias y recursos profesionales.</span></article><article><strong>Sin costo</strong><span>La inscripción a Talent Network es gratuita.</span></article></div>
+    <h2 id="talent-feature-title">Conecta tu talento con nuevas oportunidades.</h2>
+    <p>Únete gratis a nuestra red de profesionales de Latinoamérica en IA y tecnología. Comparte tu perfil y CV para conocer oportunidades relevantes.</p>
+    <a class="btn" href="#talent-registration-form">Unirme a Talent Network <span>→</span></a>
+    <p class="talent-feature-note">Tu CV se almacena de forma privada. El registro no garantiza empleo.</p>
   </div>
 </section>
 <section class="section" id="talent-network">
